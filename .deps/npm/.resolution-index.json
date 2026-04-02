@@ -1,0 +1,10 @@
+{
+  "currenttime.sol": {
+    "__sources__": {
+      "currenttime.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract TimeStampStorage {\r\n    // Cấu trúc để lưu trữ cả tin nhắn và thời điểm gửi\r\n    struct MessageEntry {\r\n        uint256 timestamp;\r\n        string content;\r\n    }\r\n\r\n    // Biến lưu trữ tin nhắn cuối cùng\r\n    MessageEntry public lastEntry;\r\n\r\n    // Sự kiện để dễ dàng theo dõi trên Base Scan\r\n    event MessageStored(uint256 timestamp, string content);\r\n\r\n    /**\r\n     * @dev Lưu tin nhắn cùng với thời điểm hiện tại của block\r\n     * @param _message Nội dung tin nhắn bạn muốn gửi\r\n     */\r\n    function sendMessage(string memory _message) public {\r\n        // block.timestamp là biến toàn cục có sẵn trong Solidity \r\n        // Nó trả về thời gian hiện tại của khối (Unix Timestamp)\r\n        lastEntry = MessageEntry({\r\n            timestamp: block.timestamp,\r\n            content: _message\r\n        });\r\n\r\n        emit MessageStored(block.timestamp, _message);\r\n    }\r\n\r\n    /**\r\n     * @dev Hàm hỗ trợ xem thời gian lưu trữ dưới dạng con số\r\n     */\r\n    function getLastTimestamp() public view returns (uint256) {\r\n        return lastEntry.timestamp;\r\n    }\r\n}",
+        "file": "currenttime.sol"
+      }
+    }
+  }
+}

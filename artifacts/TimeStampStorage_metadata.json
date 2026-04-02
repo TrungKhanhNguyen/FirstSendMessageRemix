@@ -1,0 +1,119 @@
+{
+	"compiler": {
+		"version": "0.8.34+commit.80d5c536"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "string",
+						"name": "content",
+						"type": "string"
+					}
+				],
+				"name": "MessageStored",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "getLastTimestamp",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "lastEntry",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "timestamp",
+						"type": "uint256"
+					},
+					{
+						"internalType": "string",
+						"name": "content",
+						"type": "string"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "string",
+						"name": "_message",
+						"type": "string"
+					}
+				],
+				"name": "sendMessage",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"getLastTimestamp()": {
+					"details": "Hàm hỗ trợ xem thời gian lưu trữ dưới dạng con số"
+				},
+				"sendMessage(string)": {
+					"details": "Lưu tin nhắn cùng với thời điểm hiện tại của block",
+					"params": {
+						"_message": "Nội dung tin nhắn bạn muốn gửi"
+					}
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"currenttime.sol": "TimeStampStorage"
+		},
+		"evmVersion": "osaka",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"currenttime.sol": {
+			"keccak256": "0x5d08e43d515a8fd190b2d5cdf86f6d8b4bd89b4f7c43c3599d64a18cceb16822",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e065b1c2d3db0fd36de44bf5c1316b4108558a881985f898cb68ef39886546a0",
+				"dweb:/ipfs/QmTDQt4X2eFzaiAbecdxzaQazQZ7bqKDgnKodc6WdXKkzg"
+			]
+		}
+	},
+	"version": 1
+}
